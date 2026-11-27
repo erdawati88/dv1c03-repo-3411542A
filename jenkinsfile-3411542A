@@ -1,0 +1,15 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('STG1-3411542A') {
+            steps {
+                echo 'STG1-3411542A: Release environment For CCWA is ready.'
+            }
+        }
+    }
+}
