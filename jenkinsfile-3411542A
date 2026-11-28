@@ -1,15 +1,41 @@
 pipeline {
+    // Run the pipeline on an available Jenkins agent
     agent any
 
+    // Prevent multiple pipeline builds from running together
     options {
         disableConcurrentBuilds()
     }
 
     stages {
+        // Stage 1: Confirm the CCWA release environment is ready
         stage('STG1-3411542A') {
             steps {
                 echo 'STG1-3411542A: Release environment For CCWA is ready.'
             }
         }
+
+        // Stage 2: Deploy the CCWA application using Docker
+        stage('STG2-3411542A') {
+            steps {
+                sh '''
+                    # Remove the previous CCWA container if it exists
+                    docker rm -f CCWA-3411542A-appsvr 2>/dev/null || true
+
+                    # Create and run the CCWA container with Apache2
+                    docker run -d \
+                        --name CCWA-3411542A-appsvr \
+                        -p 33100:80 \
+                        ccwa-3411542a-temp-svr-image:latest \
+                        apache2ctl -D FOREGROUND
+
+                    # Display the running CCWA container
+                    docker ps --filter "name=CCWA-3411542A-appsvr"
+                '''
+
+                echo 'STG2-3411542A: CCWA App Server is setup and running'
+            }
+        }
     }
 }
+
