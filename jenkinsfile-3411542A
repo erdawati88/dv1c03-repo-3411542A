@@ -36,6 +36,28 @@ pipeline {
                 echo 'STG2-3411542A: CCWA App Server is setup and running'
             }
         }
+
+        // Stage 3: Validate the three CCWA emission scopes in parallel
+        stage('STG3-3411542A') {
+            parallel {
+                stage('CCWA-Scope1-3411542A') {
+                    steps {
+                        echo 'Scope1 Validation Status Generated'
+                    }
+                }
+
+                stage('CCWA-Scope2-3411542A') {
+                    steps {
+                        echo 'Scope2 Validation Status Generated'
+                    }
+                }
+
+                stage('CCWA-Scope3-3411542A') {
+                    steps {
+                        echo 'Scope3 Validation Status Generated'
+                    }
+                }
+            }
+        }
     }
 }
-
