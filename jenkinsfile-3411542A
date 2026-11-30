@@ -59,5 +59,31 @@ pipeline {
                 }
             }
         }
+
+        // Stage 4: Request manual approval after validation
+        stage('STG4-3411542A') {
+            steps {
+                script {
+                    def decision = input(
+                        message: 'After validation, proceed or abort the pipeline?',
+                        ok: 'Submit',
+                        parameters: [
+                            choice(
+                                name: 'Decision',
+                                choices: ['Proceed', 'Abort'],
+                                description: 'Select whether to continue the release'
+                            )
+                        ]
+                    )
+
+                    if (decision == 'Abort') {
+                        currentBuild.result = 'ABORTED'
+                        error 'Pipeline aborted by user selection.'
+                    }
+
+                    echo 'STG4-3411542A: Approve to continue the pipeline.'
+                }
+            }
+        }
     }
 }
